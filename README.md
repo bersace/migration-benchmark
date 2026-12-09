@@ -23,6 +23,14 @@ $ uv run migbench --version
 ```
 
 
+## Développement
+
+`bin/lint` vérifie le Python (ruff) et le bash (shfmt, shellcheck) ;
+`bin/lint --fix` applique les corrections automatiques. Les outils sont des
+dépendances de développement installées par `uv sync`. Le style est décrit
+dans `.editorconfig`.
+
+
 ## Organisation
 
 ```

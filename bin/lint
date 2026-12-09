@@ -1,0 +1,39 @@
+#!/bin/bash
+# Check style and quality of Python and bash code.
+#
+# Usage: bin/lint [--fix]
+#
+# With --fix, apply automatic fixes first (formatting, imports…).
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+fix=0
+case "${1-}" in
+--fix) fix=1 ;;
+"") ;;
+*)
+	echo "usage: $0 [--fix]" >&2
+	exit 2
+	;;
+esac
+
+# Bash files not ignored by git, detected by extension or shebang.
+mapfile -t scripts < <(
+	git ls-files --cached --others --exclude-standard -z |
+		xargs -0 uv run shfmt --find
+)
+
+if ((fix)); then
+	uv run ruff check --fix .
+	uv run ruff format .
+	uv run shfmt --write "${scripts[@]}"
+fi
+
+# Run every check, then fail if any of them failed.
+status=0
+uv run ruff check . || status=1
+uv run ruff format --check . || status=1
+uv run shfmt --diff "${scripts[@]}" || status=1
+uv run shellcheck "${scripts[@]}" || status=1
+exit "$status"
