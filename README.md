@@ -20,8 +20,15 @@ measure time, resource usage, errors and fidelity of the result.
 ``` console
 $ uv sync
 $ uv run migbench --version
+$ mkdir -p secrets
+$ echo "p$(openssl rand -hex 15)" > secrets/oracle-password
 $ docker compose up -d --wait
 ```
+
+Oracle Free listens on `127.0.0.1:1521`, service `FREEPDB1`; tool containers
+reach it as `oracle` on the `bench` network. `SYSTEM` password is read from
+`secrets/oracle-password`, ignored by git. Oracle data lives in the
+`oracle-data` volume and survives restarts: the dataset is generated once.
 
 PostgreSQL listens on `127.0.0.1:5432` and trusts every connection; tool
 containers reach it as `postgres` on the `bench` network. Its settings are fixed in `compose.yaml`, identical for every tool.
