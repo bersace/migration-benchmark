@@ -5,7 +5,7 @@ Benchmark comparing Oracle to PostgreSQL migration tools:
 [credativ-pg-migrator](https://github.com/credativ/credativ-pg-migrator) and
 PostgreSQL Migrator (pgm).
 
-Each tool migrates the same Oracle dataset (`XTRA.BIG*`) to PostgreSQL; we
+Each tool migrates the same Oracle dataset (`BENCH.BIG*`) to PostgreSQL; we
 measure time, resource usage, errors and fidelity of the result.
 
 

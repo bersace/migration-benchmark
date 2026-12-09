@@ -1,0 +1,38 @@
+-- Owner of the benchmark dataset, in FREEPDB1.
+--
+-- Run as SYSDBA, with bench_password defined:
+--
+--   DEFINE bench_password = "…"
+--   @00-user.sql
+--
+
+WHENEVER SQLERROR EXIT SQL.SQLCODE
+SET VERIFY OFF
+
+ALTER SESSION SET CONTAINER = FREEPDB1;
+
+CREATE USER IF NOT EXISTS BENCH IDENTIFIED BY "&bench_password"
+  DEFAULT TABLESPACE USERS
+  QUOTA UNLIMITED ON USERS;
+
+-- Keep password in sync with the secret when the user already exists.
+ALTER USER BENCH IDENTIFIED BY "&bench_password";
+
+GRANT CONNECT, RESOURCE TO BENCH;
+
+-- The generator hashes with DBMS_CRYPTO.HASH.
+GRANT EXECUTE ON SYS.DBMS_CRYPTO TO BENCH;
+
+-- PostgreSQL Migrator inspection, as documented in pg_migrate
+-- docs/references/requirements.md. Without DBA_USERS, inspect panics on
+-- missing owner role; without DBA_SEGMENTS, it lacks table statistics.
+GRANT SELECT ON SYS.V_$INSTANCE TO BENCH;
+GRANT SELECT ON SYS.V_$PARAMETER TO BENCH;
+GRANT SELECT ON SYS.DBA_JOBS TO BENCH;
+GRANT SELECT ON SYS.DBA_RGROUP TO BENCH;
+GRANT SELECT ON SYS.DBA_SEGMENTS TO BENCH;
+GRANT SELECT ON SYS.DBA_TRIGGERS TO BENCH;
+GRANT SELECT ON SYS.DBA_ROLES TO BENCH;
+GRANT SELECT ON SYS.DBA_ROLE_PRIVS TO BENCH;
+GRANT SELECT ON SYS.DBA_SYS_PRIVS TO BENCH;
+GRANT SELECT ON SYS.DBA_USERS TO BENCH;
