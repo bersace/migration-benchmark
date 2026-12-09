@@ -1,0 +1,4 @@
+*.local.md
+.venv/
+__pycache__/
+results/
