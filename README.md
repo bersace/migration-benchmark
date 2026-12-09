@@ -20,7 +20,11 @@ measure time, resource usage, errors and fidelity of the result.
 ``` console
 $ uv sync
 $ uv run migbench --version
+$ docker compose up -d --wait
 ```
+
+PostgreSQL listens on `127.0.0.1:5432` and trusts every connection; tool
+containers reach it as `postgres` on the `bench` network. Its settings are fixed in `compose.yaml`, identical for every tool.
 
 
 ## Development
