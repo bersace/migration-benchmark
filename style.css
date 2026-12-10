@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --fg: #1d2330; --muted: #667085; --line: #d9dee7;
+  --a: #2a6fdb; --bad: #d92d20; --card: #f8f9fc; --ora2pg: #000;
+  --medal-stroke: #6b4700; --medal-fill: #ffc400;
+  --tool-0: #e08a00; --tool-1: #12a594; --tool-2: #d6409f; --tool-3: #7a8a00; --tool-4: #c2410c; --tool-5: #2a6fdb;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171f; --fg: #e6e9f0; --muted: #98a2b3; --line: #2c3342; --a: #6ea3ff; --bad: #ff6b5e; --card: #1b2030; --ora2pg: #fff;
+    --medal-stroke: #ffe9a3; --medal-fill: #e0a800;
+    --tool-0: #ffb340; --tool-1: #3ccfbd; --tool-2: #f472b6; --tool-3: #c4d430; --tool-4: #fb923c; --tool-5: #6ea3ff; }
+}
+body { font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); margin: 0; }
+header, main { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+header p, .note { color: var(--muted); }
+h2 { margin-top: 2rem; border-bottom: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.card { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: .5rem; padding: .25rem 1rem 1rem; background: var(--card); }
+.card.machine { --accent: #667085; }
+.card.source { --accent: #d92d20; }
+.card.target { --accent: #2a6fdb; }
+.card h3 { margin: .75rem 0 .5rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card p { margin: 0; }
+.card .headline { font-size: 1.15rem; font-weight: 600; }
+.card .sub { color: var(--muted); margin-bottom: .75rem; }
+.card dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .75rem; margin: 0; font-size: .9rem; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; font-variant-numeric: tabular-nums; }
+label { margin-right: 1.5rem; }
+figure { margin: 0; display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 1.5rem; }
+#charts { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 1rem 0; }
+svg { width: 100%; height: auto; }
+#charts svg { flex: 0 1 38rem; min-width: 0; }
+svg .bar { fill: var(--c); fill-opacity: 1; stroke: var(--o, none); }
+svg .range line { stroke-linecap: round; }
+svg .range .halo { stroke: var(--bg); stroke-width: 5; opacity: .7; }
+svg .range .core { stroke: var(--fg); stroke-width: 2; opacity: .55; }
+svg .range:hover .core, svg .range:focus .core { opacity: 1; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); }
+thead th { cursor: pointer; user-select: none; }
+thead th[aria-sort="ascending"]::after { content: " ▲"; }
+thead th[aria-sort="descending"]::after { content: " ▼"; }
+a { color: var(--a); }
+.card h3 { display: flex; align-items: center; gap: .5rem; }
+.card .icon { width: 1.5rem; height: 1.5rem; color: var(--accent); flex: none; }
+figcaption { font-weight: 600; font-size: 1.1rem; flex: 1 1 10rem; }
+figcaption small { display: block; font-weight: 400; color: var(--muted); }
+.swatch { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--o, transparent); margin-right: .5rem; }
+[role=tablist] { display: flex; justify-content: center; gap: .25rem; border-bottom: 1px solid var(--line); margin-bottom: .5rem; }
+[role=tab] { font: inherit; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: .5rem 1rem; margin-bottom: -1px; cursor: pointer; }
+[role=tab]:hover { color: var(--fg); }
+[role=tab][aria-selected=true] { color: var(--fg); font-weight: 600; border-bottom-color: var(--a); }
+tbody th { white-space: nowrap; }
+.version { color: var(--muted); font-weight: 400; }
+.danger { color: var(--bad); margin-left: .4rem; vertical-align: -.15em; }
+.icon-sm { width: 1.1rem; height: 1.1rem; }
+header .lead { color: var(--fg); }
+header .repo { font-weight: 600; }
+svg .ratio { fill: var(--fg); font-size: 17px; font-weight: 600; }
+.ratio-cell { color: var(--muted); font-weight: 600; }
+td { white-space: nowrap; }
+.diverge { color: var(--bad); font-weight: 700; }
+svg .diverge { fill: var(--bad); }
+.ratio-cell + .diverge { margin-left: .15rem; }
+svg .best-badge { fill: #fff; stroke: #6b4700; stroke-width: 1.5; }
+svg .ratio.best { fill: var(--bg); }
+td.best { font-weight: 700; }
+/* Medal: gold disc with a dark outline; in chart badges the colors are inverted, as the badge is. */
+.medal { margin-left: .35rem; vertical-align: -.15em; }
+.medal svg, svg.medal-chart { fill: none; stroke: var(--medal-stroke); stroke-width: 2.2; }
+.medal path:nth-child(2) { fill: var(--medal-fill); }
+svg.medal-chart { stroke: #6b4700; overflow: visible; }
+svg.medal-chart path:nth-child(2) { fill: #ffc400; }
+svg .tool-icon-bg { fill: #fff; stroke: var(--line); }
+svg .ratio.factor { font-weight: 400; }
+.intro { color: var(--muted); margin: 1rem 0 0; }
+.raw { margin: 1rem 0 0; }
