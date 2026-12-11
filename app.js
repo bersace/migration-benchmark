@@ -94,6 +94,11 @@ const UNITS = { time: "s", mem: "MB", cpu: "%", rate: "rows/s" };
 const LABELS = { time: "Duration", mem: "Peak memory", cpu: "CPU", rate: "Throughput" };
 // Logos in img/, taken from each project's site.
 const TOOL_ICONS = new Set(["ora2pg", "credativ", "pg_migrate"]);
+const TOOL_URLS = {
+  ora2pg: "https://ora2pg.darold.net/",
+  credativ: "https://github.com/credativ/credativ-pg-migrator",
+  pg_migrate: "https://postgresql-migrator.readthedocs.io",
+};
 const HIGHER_IS_BETTER = { rate: true };
 // Ratio to the reference, the best tool for the metric (smallest, or greatest
 // for throughput): x1 for the reference, x N for a tool N times worse.
@@ -115,10 +120,11 @@ function fmtValue(v, metric) {
     const t = Math.round(v), m = Math.floor(t / 60), sec = t % 60;
     return `${m} min ${String(sec).padStart(2, "0")} s`;
   }
+  if (metric === "mem" && v >= 1024) return `${fmt(v / 1024)} GB`;
   return `${fmt(v)} ${UNITS[metric]}`;
 }
-// Metric title; durations carry their unit in each value.
-const metricTitle = (m) => (m === "time" ? LABELS[m] : `${LABELS[m]} (${UNITS[m]})`);
+// Metric title; durations and memory carry their unit in each value.
+const metricTitle = (m) => (m === "time" || m === "mem" ? LABELS[m] : `${LABELS[m]} (${UNITS[m]})`);
 
 const fmtRatio = (r, metric) =>
   r == null ? "" : `${HIGHER_IS_BETTER[metric] ? "÷" : "×"}${r < 9.95 ? r.toFixed(1).replace(/\.0$/, "") : Math.round(r)}`;
@@ -171,6 +177,16 @@ const ICONS = {
     "M12 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z",
     "M12 12.8v5M10.8 14l1.2-1.2",
   ],
+  time: ["M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "M12 9v4l2.5 2", "M9.5 2.5h5"],
+  rate: ["M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z"],
+  mem: [
+    "M4 8h16v8H4z", "M7 8v8M11 8v8M15 8v8",
+    "M6 16v2.5M10 16v2.5M14 16v2.5M18 16v2.5",
+  ],
+  cpu: [
+    "M6 6h12v12H6z", "M10 10h4v4h-4z",
+    "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3",
+  ],
   danger: [
     "M10.3 3.9L2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
     "M12 9.5v4.5M12 17.5v.01",
@@ -193,6 +209,21 @@ function card(kind, title, headline, sub, rows) {
     el("p", { class: "headline" }, headline),
     el("p", { class: "sub" }, sub),
     dl);
+}
+
+// Tools: logo, color, name (link), version.
+function renderTools(data) {
+  const rows = Object.entries(data.tools).map(([name, tool]) => {
+    const version = tool.image?.["org.opencontainers.image.version"] ?? "?";
+    const label = TOOL_URLS[name] ? el("a", { href: TOOL_URLS[name] }, name) : name;
+    return el("tr", {},
+      el("td", {}, TOOL_ICONS.has(name)
+        ? el("img", { src: `img/${name}.png`, alt: "", class: "tool-logo" }) : ""),
+      el("td", {}, el("span", { class: "swatch", style: toolStyle(name) })),
+      el("th", { scope: "row" }, label),
+      el("td", {}, version));
+  });
+  $("tools-table").tBodies[0].replaceChildren(...rows);
 }
 
 function renderContext(data) {
@@ -234,7 +265,7 @@ const textWidth = (t) => [...t].reduce((w, c) =>
   w + (/[0-9]/.test(c) ? 10 : /[A-Z%]/.test(c) ? 11.5 : /[ .,]/.test(c) ? 5 : 9), 0);
 
 function renderChart(summaries, metric) {
-  const width = 560, left = 46, right = 8, pad = 8, rowH = 46, barH = 22, badgeW = 170;
+  const width = 560, left = 8, right = 8, pad = 8, rowH = 46, barH = 22, badgeW = 170;
   const height = pad * 2 + rowH * summaries.length;
   const all = summaries.flatMap((s) =>
     s.points.map((p) => p.v).filter((v) => v != null));
@@ -251,11 +282,6 @@ function renderChart(summaries, metric) {
 
   summaries.forEach((s, i) => {
     const cy = pad + rowH * i + rowH / 2;
-    if (TOOL_ICONS.has(s.name)) {
-      root.append(svg("rect", { x: 5, y: cy - 16, width: 32, height: 32, rx: 7, class: "tool-icon-bg" }), svg("image", {
-        href: `img/${s.name}.png`, x: 6, y: cy - 15, width: 30, height: 30, class: "tool-icon",
-      }, svg("title", {}, s.name)));
-    }
     if (s.median != null) {
       const bar = svg("rect", {
         x: base, y: cy - barH / 2, width: Math.max(1, x(s.median) - base),
@@ -327,9 +353,9 @@ function bestCount(rows, count, s) {
 function renderTable(byMetric, metrics) {
   const cols = [
     ["name", "Tool"],
-    ...metrics.map((m) => [m, metricTitle(m)]),
-    ["ok", "Successful runs"],
     ...(currentPhase === "migrate" ? [["faithful", "Faithful"]] : []),
+    ...metrics.map((m) => [m, LABELS[m]]),
+    ["ok", "Success"],
   ];
   const rows = byMetric.time.map((s, i) => ({
     base: s,
@@ -367,16 +393,16 @@ function renderTable(byMetric, metrics) {
   for (const { base: s, median, ratio } of rows) {
     body.append(el("tr", {},
       el("th", { scope: "row" },
-        el("span", { class: "swatch", style: toolStyle(s.name) }), s.name, s.unfaithful ? el("span", { class: "diverge", title: "The result diverges from the source" }, "*") : "", " ", el("small", { class: "version" }, s.version), danger(s)),
+        el("span", { class: "swatch", style: toolStyle(s.name) }), s.name),
+      ...(currentPhase === "migrate"
+        ? [el("td", {}, `${n(s) - s.failed - s.unfaithful}/${n(s)}`, danger(s))] : []),
       ...metrics.map((m) => el("td", ratio[m] === 1 ? { class: "best" } : {},
         fmtValue(median[m], m),
-        ratio[m] == null ? "" : el("small", { class: "ratio-cell" }, ` ${fmtRatio(ratio[m], m)}`),
+        ratio[m] == null || ratio[m] === 1 ? "" : el("small", { class: "ratio-cell" }, ` ${fmtRatio(ratio[m], m)}`),
         ...(ratio[m] === 1 ? [medal()] : []))),
       el("td", bestCount(rows, (r) => n(r.base) - r.base.failed, s) ? { class: "best" } : {},
         `${n(s) - s.failed}/${n(s)}`,
         ...(bestCount(rows, (r) => n(r.base) - r.base.failed, s) ? [medal()] : [])),
-      ...(currentPhase === "migrate"
-        ? [el("td", {}, `${n(s) - s.failed - s.unfaithful}/${n(s)}`)] : []),
     ));
   }
 }
@@ -402,7 +428,7 @@ function refresh() {
   // Charts: duration and throughput first, then memory and CPU.
   const CHART_ORDER = ["time", "rate", "mem", "cpu"];
   $("charts").replaceChildren(...CHART_ORDER.filter((m) => metrics.includes(m)).map((m) =>
-    el("figure", {}, el("figcaption", {}, metricTitle(m), el("small", {}, better(m))),
+    el("figure", {}, el("figcaption", {}, icon(m, "icon-sm metric-icon"), metricTitle(m), el("small", {}, better(m))),
       renderChart(bestFirst(byMetric[m]), m))));
   renderTable(byMetric, metrics);
   $("diverge-note").hidden = !byMetric.time.some((s) => s.unfaithful);
@@ -413,6 +439,7 @@ try {
   current = data;
   $("status").hidden = true;
   renderContext(data);
+  renderTools(data);
   $("results").hidden = false;
   const tabs = [...document.querySelectorAll("#phase [role=tab]")];
   const select = (tab) => {
