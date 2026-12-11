@@ -219,6 +219,8 @@ function renderContext(data) {
     card("target", "Target", target.software, `version ${target.version.replace(/ \(.*/, "")}`, []),
   );
   $("context").hidden = false;
+  $("method").hidden = false;
+  $("about").hidden = false;
 }
 
 // Horizontal bars, no axes: length = median, line = amplitude from min to max,

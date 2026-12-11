@@ -76,3 +76,4 @@ svg .tool-icon-bg { fill: #fff; stroke: var(--line); }
 svg .ratio.factor { font-weight: 400; }
 .intro { color: var(--muted); margin: 1rem 0 0; }
 .raw { margin: 1rem 0 0; }
+main { padding-bottom: 6rem; }

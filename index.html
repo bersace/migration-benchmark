@@ -31,6 +31,7 @@
       <thead></thead>
       <tbody></tbody>
     </table>
+    <p class="raw"><a href="https://github.com/dalibo/migration-benchmark/tree/gh-pages/data/">Raw result</a></p>
     </div>
     <p class="note" id="diverge-note" hidden><span class="diverge">*</span> The result diverges from the source: the fingerprint of the target differs from the one of the source for at least one run (not faithful). The measures are given for information and do not compare like with like.</p>
     <p class="note">Median of successful runs; bar = median, thin line = amplitude from the smallest to the greatest value. Throughput is an estimate: all dataset rows over the migration time. ×N: how many times worse than the best tool for the metric (÷N for throughput, where more is better: N times slower). Click a header to sort.</p>
@@ -38,7 +39,17 @@
   <section id="context" hidden>
     <h2>Specifications</h2>
     <div id="context-cards" class="cards"></div>
-    <p class="raw"><a href="https://github.com/dalibo/migration-benchmark/tree/gh-pages/web/data/">Raw result</a></p>
+  </section>
+  <section id="method" hidden>
+    <h2>Methodology</h2>
+    <p>Each tool migrates the same generated Oracle dataset to an empty PostgreSQL database, in a container built from its own image. Every tool runs several times, and the runs are interleaved (tool order rotating at each pass) so that a drift of the machine, such as heat or disk cache, does not penalize a single tool.</p>
+    <p>Duration, peak memory and CPU usage are measured by GNU <code>time</code> around the audit and around the migration. Fidelity compares a fingerprint of the target with the one of the source: a run whose fingerprints differ is not faithful. Setup, dataset generation and the scripts of each tool are in the repository.</p>
+    <p><a href="https://github.com/dalibo/migration-benchmark">github.com/dalibo/migration-benchmark</a>: sources, tool configurations, and how to reproduce or contribute.</p>
+  </section>
+  <section id="about" hidden>
+    <h2>About</h2>
+    <p><a href="https://www.dalibo.com/">Dalibo</a> is a French PostgreSQL specialist, providing support, training and audits since 2005.</p>
+    <p><a href="https://labs.dalibo.com/">Dalibo Labs</a> is where Dalibo publishes its open source projects. Dalibo maintains PostgreSQL Migrator, one of the tools compared here, and has contributed to ora2pg in the past. This benchmark is published in that spirit, and welcomes contributions for fairer measures.</p>
   </section>
 </main>
 <script type="module" src="app.js"></script>
