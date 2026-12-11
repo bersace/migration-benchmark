@@ -270,7 +270,8 @@ function renderChart(summaries, metric) {
   const all = summaries.flatMap((s) =>
     s.points.map((p) => p.v).filter((v) => v != null));
   const plotW = width - left - right - badgeW;
-  const maxV = Math.max(1, ...all) * 1.02;
+  // CPU: the axis covers at least one full core (100 %).
+  const maxV = Math.max(metric === "cpu" ? 100 : 1, Math.max(...all) * 1.02);
   const x = (v) => left + v / maxV * plotW;
   const base = left;
 
