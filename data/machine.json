@@ -1,0 +1,22 @@
+{
+  "cpu": {
+    "model": "AMD Ryzen 7 PRO 4750U with Radeon Graphics",
+    "architecture": "x86_64",
+    "sockets": 1,
+    "cores": 8,
+    "threads": 16,
+    "max_mhz": 1700.0000
+  },
+  "memory_bytes": 32838815744,
+  "disk": {
+    "model": "CT1000E100SSD8",
+    "encrypted": false,
+    "filesystem": "ext4",
+    "ssd": true
+  },
+  "kernel": {
+    "release": "6.12.117+deb13-amd64",
+    "version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12)",
+    "os": "Debian GNU/Linux 13 (trixie)"
+  }
+}

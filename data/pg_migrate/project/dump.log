@@ -1,0 +1,915 @@
+time=2026-12-10T14:09:45.447Z level=DEBUG msg="Edited source DSN." dsn="oracle://BIGCOPY:M1gB3nch@oracle:1521/FREEPDB1?FETCH_AHEAD=true"
+time=2026-12-10T14:09:45.447Z level=DEBUG msg="Reading TOML file." path=/work/project/pg_migrate.toml
+time=2026-12-10T14:09:45.447Z level=DEBUG msg="Read project." status=converted path=/work/project driver=oracle online=true
+time=2026-12-10T14:09:45.623Z level=INFO msg="Auditing catalog." driver=oracle catalog=PostgreSQL
+time=2026-12-10T14:09:45.626Z level=DEBUG msg="Generating dump." pre-data=true data=true post-data=true
+time=2026-12-10T14:09:45.626Z level=INFO msg="Executing queries in target PostgreSQL."
+time=2026-12-10T14:09:45.627Z level=DEBUG msg="Plan generated." tasks=34 duration=754.93µs
+time=2026-12-10T14:09:45.627Z level=DEBUG msg="Workers ready."
+time=2026-12-10T14:09:45.627Z level=INFO msg="Create role." path=Roles/pdbadmin sn=00002
+time=2026-12-10T14:09:45.627Z level=DEBUG msg="Opening database connection pool." key=target driver=pgx dsn=pg:postgres@postgres:5432/migbench
+time=2026-12-10T14:09:45.627Z level=DEBUG msg="Connecting to database." key=target count=1
+time=2026-12-10T14:09:45.627Z level=INFO msg="Create role." path=Roles/bigcopy sn=00001
+time=2026-12-10T14:09:45.635Z level=DEBUG msg="Connecting to database." key=target count=2
+time=2026-12-10T14:09:45.642Z level=INFO msg="Create schema." path=Schemas/bigcopy sn=00003
+time=2026-12-10T14:09:45.643Z level=INFO msg="Create table." path=Tables/bigcopy.smallrows sn=00007
+time=2026-12-10T14:09:45.643Z level=INFO msg="Create table." path=Tables/bigcopy.bigclobs sn=00005
+time=2026-12-10T14:09:45.643Z level=INFO msg="Create table." path=Tables/bigcopy.meanrows sn=00006
+time=2026-12-10T14:09:45.643Z level=INFO msg="Create table." path=Tables/bigcopy.bigblobs sn=00004
+time=2026-12-10T14:09:45.644Z level=DEBUG msg="Connecting to database." key=target count=3
+time=2026-12-10T14:09:45.652Z level=DEBUG msg="Connecting to database." key=target count=4
+time=2026-12-10T14:09:45.660Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/ID from=NUMBER to=bigint
+time=2026-12-10T14:09:45.660Z level=DEBUG msg="Copying large table in text format." table=bigcopy.bigclobs size=3782672384 reason="streamed character LOB" column=Tables/BIGCOPY.BIGCLOBS/Columns/BODY type=text sn=10002
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.BIGCLOBS/Columns/ID from=NUMBER to=bigint
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Escaping text data." path=Tables/BIGCOPY.BIGCLOBS/Columns/BODY from=CLOB to=text
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Streaming LOB column." column=Tables/BIGCOPY.BIGCLOBS/Columns/BODY type=CLOB
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/CUSTOMER_ID from=NUMBER to=integer
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/STORE_ID from=NUMBER to=smallint
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Escaping text data." path=Tables/BIGCOPY.SMALLROWS/Columns/STATUS from=CHAR to=char
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/QUANTITY from=NUMBER to=integer
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/UNIT_PRICE from=NUMBER to=numeric
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/AMOUNT from=NUMBER to=numeric
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/DISCOUNT from=NUMBER to=numeric
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/WEIGHT from=BINARY_DOUBLE to="double precision"
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Escaping text data." path=Tables/BIGCOPY.SMALLROWS/Columns/REFERENCE from=VARCHAR2 to=varchar
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/ORDERED from=DATE to=timestamp
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Copying data as-is." path=Tables/BIGCOPY.SMALLROWS/Columns/SHIPPED from=TIMESTAMP to=timestamp
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Opening database connection pool." key=source driver=oracle dsn=or:BIGCOPY@oracle:1521/FREEPDB1
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Connecting to database." key=source count=1
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Querying table data." table=bigcopy.smallrows cols=12 rows=5000000 avg=89B inline-lob=true format=text lobs=0 sn=10004
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Querying table data." table=bigcopy.bigclobs cols=2 rows=2000 avg=1.8MB inline-lob=false format=text lobs=0 sn=10002
+time=2026-12-10T14:09:45.661Z level=DEBUG msg="Querying table data." table=bigcopy.meanrows cols=28 rows=1000000 avg=2.8KB inline-lob=true format=binary lobs=0 sn=10003
+time=2026-12-10T14:09:45.707Z level=DEBUG msg="Connecting to database." key=source count=2
+time=2026-12-10T14:09:45.784Z level=DEBUG msg="Connecting to database." key=source count=3
+time=2026-12-10T14:09:45.806Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0001
+time=2026-12-10T14:09:45.849Z level=DEBUG msg="Connecting to database." key=source count=4
+time=2026-12-10T14:09:45.851Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0001
+time=2026-12-10T14:09:45.908Z level=DEBUG msg="Streaming LOB column." column=Tables/BIGCOPY.BIGBLOBS/Columns/CONTENT type=BLOB
+time=2026-12-10T14:09:45.908Z level=DEBUG msg="Querying table data." table=bigcopy.bigblobs cols=6 rows=1250 avg=2.2MB inline-lob=false format=binary lobs=0 sn=10001
+time=2026-12-10T14:09:45.908Z level=DEBUG msg="Connecting to database." key=source count=5
+time=2026-12-10T14:09:45.927Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0001
+time=2026-12-10T14:09:45.935Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:45.970Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:45.979Z level=DEBUG msg="Connecting to database." key=source count=6
+time=2026-12-10T14:09:46.009Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.045Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0001
+time=2026-12-10T14:09:46.147Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0002
+time=2026-12-10T14:09:46.153Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0002
+time=2026-12-10T14:09:46.183Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.223Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.237Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0003
+time=2026-12-10T14:09:46.242Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0002
+time=2026-12-10T14:09:46.284Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.314Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0002
+time=2026-12-10T14:09:46.370Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0004
+time=2026-12-10T14:09:46.390Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0003
+time=2026-12-10T14:09:46.410Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.435Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0003
+time=2026-12-10T14:09:46.471Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.522Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.684Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0005
+time=2026-12-10T14:09:46.692Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0003
+time=2026-12-10T14:09:46.705Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0004
+time=2026-12-10T14:09:46.708Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0004
+time=2026-12-10T14:09:46.730Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.795Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.836Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:46.926Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0005
+time=2026-12-10T14:09:46.957Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0006
+time=2026-12-10T14:09:46.965Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0005
+time=2026-12-10T14:09:46.978Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.021Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.051Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.058Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0004
+time=2026-12-10T14:09:47.060Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0007
+time=2026-12-10T14:09:47.094Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.098Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0006
+time=2026-12-10T14:09:47.194Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0008
+time=2026-12-10T14:09:47.202Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0006
+time=2026-12-10T14:09:47.262Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.309Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.328Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0007
+time=2026-12-10T14:09:47.334Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0009
+time=2026-12-10T14:09:47.339Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.411Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0005
+time=2026-12-10T14:09:47.457Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0007
+time=2026-12-10T14:09:47.479Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=000a
+time=2026-12-10T14:09:47.512Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.521Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0008
+time=2026-12-10T14:09:47.560Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.607Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.639Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=000b
+time=2026-12-10T14:09:47.731Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0008
+time=2026-12-10T14:09:47.734Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0009
+time=2026-12-10T14:09:47.756Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.806Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.842Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:47.906Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=000c
+time=2026-12-10T14:09:47.910Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0006
+time=2026-12-10T14:09:47.962Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=000a
+time=2026-12-10T14:09:47.991Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0009
+time=2026-12-10T14:09:48.019Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.058Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.089Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.092Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=000d
+time=2026-12-10T14:09:48.190Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=000b
+time=2026-12-10T14:09:48.192Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=000e
+time=2026-12-10T14:09:48.256Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=000a
+time=2026-12-10T14:09:48.258Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0007
+time=2026-12-10T14:09:48.276Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.325Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.363Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.387Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=000f
+time=2026-12-10T14:09:48.421Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=000c
+time=2026-12-10T14:09:48.535Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=000b
+time=2026-12-10T14:09:48.536Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0010
+time=2026-12-10T14:09:48.543Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.598Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.630Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0011
+time=2026-12-10T14:09:48.636Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.687Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.708Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=000d
+time=2026-12-10T14:09:48.711Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0012
+time=2026-12-10T14:09:48.727Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0008
+time=2026-12-10T14:09:48.794Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=000c
+time=2026-12-10T14:09:48.839Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.890Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.942Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:48.956Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=000e
+time=2026-12-10T14:09:48.957Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0013
+time=2026-12-10T14:09:49.091Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=000d
+time=2026-12-10T14:09:49.135Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0014
+time=2026-12-10T14:09:49.137Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0009
+time=2026-12-10T14:09:49.144Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.158Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=000f
+time=2026-12-10T14:09:49.207Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.273Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.362Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=000e
+time=2026-12-10T14:09:49.379Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0010
+time=2026-12-10T14:09:49.387Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.443Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.496Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.606Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0011
+time=2026-12-10T14:09:49.611Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=000a
+time=2026-12-10T14:09:49.643Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=000f
+time=2026-12-10T14:09:49.676Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.722Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.762Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.874Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0015
+time=2026-12-10T14:09:49.891Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0012
+time=2026-12-10T14:09:49.932Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0010
+time=2026-12-10T14:09:49.956Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:49.988Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=000b
+time=2026-12-10T14:09:50.010Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.073Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.117Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0013
+time=2026-12-10T14:09:50.200Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0011
+time=2026-12-10T14:09:50.213Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.267Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.300Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.334Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0016
+time=2026-12-10T14:09:50.354Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0014
+time=2026-12-10T14:09:50.421Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0017
+time=2026-12-10T14:09:50.451Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0012
+time=2026-12-10T14:09:50.458Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.477Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=000c
+time=2026-12-10T14:09:50.512Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.563Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.593Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0015
+time=2026-12-10T14:09:50.598Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.605Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0018
+time=2026-12-10T14:09:50.735Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0019
+time=2026-12-10T14:09:50.757Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0013
+time=2026-12-10T14:09:50.796Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.815Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0016
+time=2026-12-10T14:09:50.822Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=001a
+time=2026-12-10T14:09:50.852Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.902Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:50.930Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=000d
+time=2026-12-10T14:09:50.954Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=001b
+time=2026-12-10T14:09:51.007Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0014
+time=2026-12-10T14:09:51.045Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.049Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0017
+time=2026-12-10T14:09:51.054Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=001c
+time=2026-12-10T14:09:51.094Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.155Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.236Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=001d
+time=2026-12-10T14:09:51.285Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0018
+time=2026-12-10T14:09:51.290Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0015
+time=2026-12-10T14:09:51.306Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=001e
+time=2026-12-10T14:09:51.341Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.381Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.401Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=001f
+time=2026-12-10T14:09:51.404Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=000e
+time=2026-12-10T14:09:51.421Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.482Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0019
+time=2026-12-10T14:09:51.575Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0016
+time=2026-12-10T14:09:51.582Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0020
+time=2026-12-10T14:09:51.598Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.651Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.683Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.691Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0021
+time=2026-12-10T14:09:51.713Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=001a
+time=2026-12-10T14:09:51.803Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0022
+time=2026-12-10T14:09:51.805Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0017
+time=2026-12-10T14:09:51.817Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.857Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=000f
+time=2026-12-10T14:09:51.874Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0023
+time=2026-12-10T14:09:51.897Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=001b
+time=2026-12-10T14:09:51.900Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.952Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:51.991Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0024
+time=2026-12-10T14:09:52.045Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0018
+time=2026-12-10T14:09:52.056Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.091Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.109Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0025
+time=2026-12-10T14:09:52.112Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=001c
+time=2026-12-10T14:09:52.135Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.215Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0026
+time=2026-12-10T14:09:52.298Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=001d
+time=2026-12-10T14:09:52.299Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0010
+time=2026-12-10T14:09:52.299Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0019
+time=2026-12-10T14:09:52.306Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.358Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.403Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.426Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0027
+time=2026-12-10T14:09:52.510Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0028
+time=2026-12-10T14:09:52.545Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=001e
+time=2026-12-10T14:09:52.572Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=001a
+time=2026-12-10T14:09:52.574Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.608Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.651Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.652Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0029
+time=2026-12-10T14:09:52.695Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.729Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=002a
+time=2026-12-10T14:09:52.754Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=001f
+time=2026-12-10T14:09:52.778Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0011
+time=2026-12-10T14:09:52.828Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=001b
+time=2026-12-10T14:09:52.832Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=002b
+time=2026-12-10T14:09:52.877Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.914Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.939Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=002c
+time=2026-12-10T14:09:52.962Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:52.971Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0020
+time=2026-12-10T14:09:53.052Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=002d
+time=2026-12-10T14:09:53.113Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=001c
+time=2026-12-10T14:09:53.134Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=002e
+time=2026-12-10T14:09:53.147Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.164Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0021
+time=2026-12-10T14:09:53.193Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.244Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.249Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0012
+time=2026-12-10T14:09:53.283Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=002f
+time=2026-12-10T14:09:53.371Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=001d
+time=2026-12-10T14:09:53.381Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0022
+time=2026-12-10T14:09:53.396Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.431Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.467Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0030
+time=2026-12-10T14:09:53.483Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.585Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0031
+time=2026-12-10T14:09:53.605Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0023
+time=2026-12-10T14:09:53.653Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=001e
+time=2026-12-10T14:09:53.681Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.699Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0013
+time=2026-12-10T14:09:53.725Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.781Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.832Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0032
+time=2026-12-10T14:09:53.858Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0024
+time=2026-12-10T14:09:53.973Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=001f
+time=2026-12-10T14:09:53.983Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:53.985Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0033
+time=2026-12-10T14:09:54.033Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.077Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.090Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0034
+time=2026-12-10T14:09:54.092Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0025
+time=2026-12-10T14:09:54.189Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0014
+time=2026-12-10T14:09:54.213Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0035
+time=2026-12-10T14:09:54.217Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0020
+time=2026-12-10T14:09:54.224Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.281Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.313Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0026
+time=2026-12-10T14:09:54.334Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.515Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0021
+time=2026-12-10T14:09:54.517Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.559Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0027
+time=2026-12-10T14:09:54.576Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.617Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0036
+time=2026-12-10T14:09:54.629Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0015
+time=2026-12-10T14:09:54.633Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.692Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.781Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0037
+time=2026-12-10T14:09:54.784Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0028
+time=2026-12-10T14:09:54.790Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0022
+time=2026-12-10T14:09:54.845Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.898Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:54.954Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.055Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0029
+time=2026-12-10T14:09:55.083Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0023
+time=2026-12-10T14:09:55.104Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0016
+time=2026-12-10T14:09:55.125Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.183Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.232Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.252Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0038
+time=2026-12-10T14:09:55.312Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=002a
+time=2026-12-10T14:09:55.434Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0024
+time=2026-12-10T14:09:55.473Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.514Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.550Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=002b
+time=2026-12-10T14:09:55.571Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.573Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0017
+time=2026-12-10T14:09:55.759Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0025
+time=2026-12-10T14:09:55.774Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.821Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=002c
+time=2026-12-10T14:09:55.832Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.836Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0039
+time=2026-12-10T14:09:55.899Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:55.952Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=003a
+time=2026-12-10T14:09:55.981Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0018
+time=2026-12-10T14:09:56.028Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0026
+time=2026-12-10T14:09:56.035Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=002d
+time=2026-12-10T14:09:56.051Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.098Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.123Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=003b
+time=2026-12-10T14:09:56.149Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.206Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=003c
+time=2026-12-10T14:09:56.274Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=002e
+time=2026-12-10T14:09:56.325Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0027
+time=2026-12-10T14:09:56.336Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.382Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.434Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.443Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0019
+time=2026-12-10T14:09:56.467Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=003d
+time=2026-12-10T14:09:56.550Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=002f
+time=2026-12-10T14:09:56.604Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0028
+time=2026-12-10T14:09:56.609Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.657Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.713Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.739Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=003e
+time=2026-12-10T14:09:56.762Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.786Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0030
+time=2026-12-10T14:09:56.819Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=003f
+time=2026-12-10T14:09:56.846Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=001a
+time=2026-12-10T14:09:56.875Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0029
+time=2026-12-10T14:09:56.908Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.941Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0040
+time=2026-12-10T14:09:56.962Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:56.998Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0031
+time=2026-12-10T14:09:57.005Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.044Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0041
+time=2026-12-10T14:09:57.108Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=002a
+time=2026-12-10T14:09:57.153Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0042
+time=2026-12-10T14:09:57.165Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.182Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0032
+time=2026-12-10T14:09:57.227Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.242Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=001b
+time=2026-12-10T14:09:57.252Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0043
+time=2026-12-10T14:09:57.280Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.369Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=002b
+time=2026-12-10T14:09:57.394Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.440Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.467Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0033
+time=2026-12-10T14:09:57.483Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.496Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0044
+time=2026-12-10T14:09:57.601Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0045
+time=2026-12-10T14:09:57.634Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=002c
+time=2026-12-10T14:09:57.664Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.674Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0034
+time=2026-12-10T14:09:57.703Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0046
+time=2026-12-10T14:09:57.714Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.721Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=001c
+time=2026-12-10T14:09:57.784Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.898Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0047
+time=2026-12-10T14:09:57.913Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=002d
+time=2026-12-10T14:09:57.915Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0035
+time=2026-12-10T14:09:57.927Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:57.983Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.020Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0048
+time=2026-12-10T14:09:58.034Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.140Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0036
+time=2026-12-10T14:09:58.165Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=001d
+time=2026-12-10T14:09:58.170Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=002e
+time=2026-12-10T14:09:58.191Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.252Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.287Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.347Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0049
+time=2026-12-10T14:09:58.401Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0037
+time=2026-12-10T14:09:58.444Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=004a
+time=2026-12-10T14:09:58.447Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=002f
+time=2026-12-10T14:09:58.453Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.516Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.561Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.602Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.632Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=004b
+time=2026-12-10T14:09:58.637Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=001e
+time=2026-12-10T14:09:58.637Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0038
+time=2026-12-10T14:09:58.725Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0030
+time=2026-12-10T14:09:58.773Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=004c
+time=2026-12-10T14:09:58.778Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.828Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.857Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=004d
+time=2026-12-10T14:09:58.861Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0039
+time=2026-12-10T14:09:58.879Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:58.959Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=004e
+time=2026-12-10T14:09:58.961Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0031
+time=2026-12-10T14:09:59.003Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.034Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=001f
+time=2026-12-10T14:09:59.036Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.038Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=004f
+time=2026-12-10T14:09:59.070Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=003a
+time=2026-12-10T14:09:59.096Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.142Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0050
+time=2026-12-10T14:09:59.213Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0032
+time=2026-12-10T14:09:59.249Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.279Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=003b
+time=2026-12-10T14:09:59.300Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.362Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.497Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=003c
+time=2026-12-10T14:09:59.504Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0020
+time=2026-12-10T14:09:59.561Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0033
+time=2026-12-10T14:09:59.605Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.655Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.667Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0051
+time=2026-12-10T14:09:59.703Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.773Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=003d
+time=2026-12-10T14:09:59.779Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0052
+time=2026-12-10T14:09:59.871Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0053
+time=2026-12-10T14:09:59.873Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0034
+time=2026-12-10T14:09:59.873Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0021
+time=2026-12-10T14:09:59.897Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.944Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:09:59.975Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0054
+time=2026-12-10T14:09:59.977Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=003e
+time=2026-12-10T14:09:59.996Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.087Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0055
+time=2026-12-10T14:10:00.132Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0035
+time=2026-12-10T14:10:00.142Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.163Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0056
+time=2026-12-10T14:10:00.165Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=003f
+time=2026-12-10T14:10:00.225Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.276Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.289Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0022
+time=2026-12-10T14:10:00.316Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0057
+time=2026-12-10T14:10:00.373Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0040
+time=2026-12-10T14:10:00.448Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0036
+time=2026-12-10T14:10:00.451Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0058
+time=2026-12-10T14:10:00.457Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.500Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.542Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0059
+time=2026-12-10T14:10:00.555Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.600Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0041
+time=2026-12-10T14:10:00.625Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.738Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0037
+time=2026-12-10T14:10:00.747Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0023
+time=2026-12-10T14:10:00.789Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.801Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=005a
+time=2026-12-10T14:10:00.845Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.846Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0042
+time=2026-12-10T14:10:00.909Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:00.989Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=005b
+time=2026-12-10T14:10:01.018Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0038
+time=2026-12-10T14:10:01.067Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.090Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0043
+time=2026-12-10T14:10:01.103Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.153Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=005c
+time=2026-12-10T14:10:01.157Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.198Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0024
+time=2026-12-10T14:10:01.246Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=005d
+time=2026-12-10T14:10:01.262Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=0039
+time=2026-12-10T14:10:01.286Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0044
+time=2026-12-10T14:10:01.310Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.371Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.405Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.436Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=005e
+time=2026-12-10T14:10:01.502Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0045
+time=2026-12-10T14:10:01.542Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=005f
+time=2026-12-10T14:10:01.559Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=003a
+time=2026-12-10T14:10:01.593Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.622Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0025
+time=2026-12-10T14:10:01.635Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.647Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0060
+time=2026-12-10T14:10:01.690Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.730Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0046
+time=2026-12-10T14:10:01.761Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0061
+time=2026-12-10T14:10:01.853Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=003b
+time=2026-12-10T14:10:01.861Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0062
+time=2026-12-10T14:10:01.876Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.926Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:01.931Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0047
+time=2026-12-10T14:10:01.977Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.047Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0063
+time=2026-12-10T14:10:02.050Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0026
+time=2026-12-10T14:10:02.138Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=003c
+time=2026-12-10T14:10:02.154Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.160Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0048
+time=2026-12-10T14:10:02.214Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.262Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.354Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0064
+time=2026-12-10T14:10:02.385Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0049
+time=2026-12-10T14:10:02.456Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=003d
+time=2026-12-10T14:10:02.460Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0065
+time=2026-12-10T14:10:02.463Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.522Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.561Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.570Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0027
+time=2026-12-10T14:10:02.570Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0066
+time=2026-12-10T14:10:02.613Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=004a
+time=2026-12-10T14:10:02.729Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0067
+time=2026-12-10T14:10:02.745Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=003e
+time=2026-12-10T14:10:02.747Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.789Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.839Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.841Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0068
+time=2026-12-10T14:10:02.845Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=004b
+time=2026-12-10T14:10:02.907Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:02.974Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0069
+time=2026-12-10T14:10:03.000Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0028
+time=2026-12-10T14:10:03.006Z level=DEBUG msg="Copying batch of data." table=bigcopy.smallrows sn=10004 batch=003f
+time=2026-12-10T14:10:03.064Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=004c
+time=2026-12-10T14:10:03.065Z level=DEBUG msg="Increment exceeds todo." bar="job 3" current=1 todo=0 incr=2211
+time=2026-12-10T14:10:03.135Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=006a
+time=2026-12-10T14:10:03.155Z level=INFO msg="Table copied." table=bigcopy.smallrows elapsed=17.49s data=437.6MB batches=63 rows=5000000 rate="285.9K rows/s" sn=10004
+time=2026-12-10T14:10:03.155Z level=INFO msg="Create table key." path=Tables/bigcopy.smallrows/Keys/smallrows_pkey sn=20004
+time=2026-12-10T14:10:03.262Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=004d
+time=2026-12-10T14:10:03.372Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=006b
+time=2026-12-10T14:10:03.375Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0029
+time=2026-12-10T14:10:03.523Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=006c
+time=2026-12-10T14:10:03.526Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=004e
+time=2026-12-10T14:10:03.679Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=006d
+time=2026-12-10T14:10:03.770Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=004f
+time=2026-12-10T14:10:03.772Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=006e
+time=2026-12-10T14:10:03.775Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=002a
+time=2026-12-10T14:10:03.997Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=006f
+time=2026-12-10T14:10:04.034Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0050
+time=2026-12-10T14:10:04.180Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0070
+time=2026-12-10T14:10:04.251Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=002b
+time=2026-12-10T14:10:04.270Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0071
+time=2026-12-10T14:10:04.275Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0051
+time=2026-12-10T14:10:04.445Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0072
+time=2026-12-10T14:10:04.539Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0052
+time=2026-12-10T14:10:04.608Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=002c
+time=2026-12-10T14:10:04.629Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0073
+time=2026-12-10T14:10:04.785Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0053
+time=2026-12-10T14:10:04.900Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0074
+time=2026-12-10T14:10:04.992Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0054
+time=2026-12-10T14:10:05.019Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=002d
+time=2026-12-10T14:10:05.127Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0075
+time=2026-12-10T14:10:05.166Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0055
+time=2026-12-10T14:10:05.238Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0076
+time=2026-12-10T14:10:05.331Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=002e
+time=2026-12-10T14:10:05.341Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0056
+time=2026-12-10T14:10:05.550Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0057
+time=2026-12-10T14:10:05.719Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=002f
+time=2026-12-10T14:10:05.742Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0058
+time=2026-12-10T14:10:05.989Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0059
+time=2026-12-10T14:10:05.995Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0077
+time=2026-12-10T14:10:06.022Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0030
+time=2026-12-10T14:10:06.148Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0078
+time=2026-12-10T14:10:06.178Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=005a
+time=2026-12-10T14:10:06.244Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0079
+time=2026-12-10T14:10:06.320Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=007a
+time=2026-12-10T14:10:06.339Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0031
+time=2026-12-10T14:10:06.345Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=005b
+time=2026-12-10T14:10:06.442Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=007b
+time=2026-12-10T14:10:06.539Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=005c
+time=2026-12-10T14:10:06.558Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=007c
+time=2026-12-10T14:10:06.716Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0032
+time=2026-12-10T14:10:06.722Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=007d
+time=2026-12-10T14:10:06.736Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=005d
+time=2026-12-10T14:10:06.840Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=007e
+time=2026-12-10T14:10:06.939Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=007f
+time=2026-12-10T14:10:06.942Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=005e
+time=2026-12-10T14:10:07.144Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=005f
+time=2026-12-10T14:10:07.160Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0033
+time=2026-12-10T14:10:07.161Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0080
+time=2026-12-10T14:10:07.335Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0081
+time=2026-12-10T14:10:07.357Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0060
+time=2026-12-10T14:10:07.436Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0082
+time=2026-12-10T14:10:07.558Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0083
+time=2026-12-10T14:10:07.561Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0061
+time=2026-12-10T14:10:07.576Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0034
+time=2026-12-10T14:10:07.689Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0084
+time=2026-12-10T14:10:07.769Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0062
+time=2026-12-10T14:10:07.829Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0085
+time=2026-12-10T14:10:07.967Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0063
+time=2026-12-10T14:10:07.978Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0035
+time=2026-12-10T14:10:08.205Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0064
+time=2026-12-10T14:10:08.285Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0086
+time=2026-12-10T14:10:08.386Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0087
+time=2026-12-10T14:10:08.393Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0065
+time=2026-12-10T14:10:08.419Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0036
+time=2026-12-10T14:10:08.536Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0088
+time=2026-12-10T14:10:08.601Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0066
+time=2026-12-10T14:10:08.635Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0089
+time=2026-12-10T14:10:08.755Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=008a
+time=2026-12-10T14:10:08.779Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0067
+time=2026-12-10T14:10:08.851Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0037
+time=2026-12-10T14:10:08.993Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0068
+time=2026-12-10T14:10:09.006Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=008b
+time=2026-12-10T14:10:09.166Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=008c
+time=2026-12-10T14:10:09.178Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0069
+time=2026-12-10T14:10:09.256Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=008d
+time=2026-12-10T14:10:09.264Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0038
+time=2026-12-10T14:10:09.367Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=006a
+time=2026-12-10T14:10:09.400Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=008e
+time=2026-12-10T14:10:09.507Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=008f
+time=2026-12-10T14:10:09.563Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=006b
+time=2026-12-10T14:10:09.633Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0090
+time=2026-12-10T14:10:09.635Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0039
+time=2026-12-10T14:10:09.716Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0091
+time=2026-12-10T14:10:09.745Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=006c
+time=2026-12-10T14:10:09.817Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0092
+time=2026-12-10T14:10:09.924Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0093
+time=2026-12-10T14:10:09.930Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=006d
+time=2026-12-10T14:10:10.087Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0094
+time=2026-12-10T14:10:10.091Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=003a
+time=2026-12-10T14:10:10.102Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=006e
+time=2026-12-10T14:10:10.224Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0095
+time=2026-12-10T14:10:10.275Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=006f
+time=2026-12-10T14:10:10.326Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0096
+time=2026-12-10T14:10:10.455Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=003b
+time=2026-12-10T14:10:10.455Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0070
+time=2026-12-10T14:10:10.507Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0097
+time=2026-12-10T14:10:10.647Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0071
+time=2026-12-10T14:10:10.649Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0098
+time=2026-12-10T14:10:10.761Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=0099
+time=2026-12-10T14:10:10.822Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0072
+time=2026-12-10T14:10:10.868Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=009a
+time=2026-12-10T14:10:10.868Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=003c
+time=2026-12-10T14:10:11.020Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0073
+time=2026-12-10T14:10:11.041Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=009b
+time=2026-12-10T14:10:11.132Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=009c
+time=2026-12-10T14:10:11.189Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0074
+time=2026-12-10T14:10:11.214Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=009d
+time=2026-12-10T14:10:11.226Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=003d
+time=2026-12-10T14:10:11.367Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=009e
+time=2026-12-10T14:10:11.394Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0075
+time=2026-12-10T14:10:11.586Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=003e
+time=2026-12-10T14:10:11.592Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0076
+time=2026-12-10T14:10:11.718Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=009f
+time=2026-12-10T14:10:11.793Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0077
+time=2026-12-10T14:10:12.012Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a0
+time=2026-12-10T14:10:12.029Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=003f
+time=2026-12-10T14:10:12.037Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0078
+time=2026-12-10T14:10:12.195Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a1
+time=2026-12-10T14:10:12.214Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0079
+time=2026-12-10T14:10:12.470Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a2
+time=2026-12-10T14:10:12.475Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0040
+time=2026-12-10T14:10:12.493Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=007a
+time=2026-12-10T14:10:12.656Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a3
+time=2026-12-10T14:10:12.687Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=007b
+time=2026-12-10T14:10:12.818Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a4
+time=2026-12-10T14:10:12.832Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0041
+time=2026-12-10T14:10:12.845Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=007c
+time=2026-12-10T14:10:12.974Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a5
+time=2026-12-10T14:10:13.058Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=007d
+time=2026-12-10T14:10:13.067Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a6
+time=2026-12-10T14:10:13.227Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0042
+time=2026-12-10T14:10:13.247Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=007e
+time=2026-12-10T14:10:13.247Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a7
+time=2026-12-10T14:10:13.504Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a8
+time=2026-12-10T14:10:13.527Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=007f
+time=2026-12-10T14:10:13.652Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0043
+time=2026-12-10T14:10:13.660Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00a9
+time=2026-12-10T14:10:13.719Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0080
+time=2026-12-10T14:10:13.826Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00aa
+time=2026-12-10T14:10:13.914Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0081
+time=2026-12-10T14:10:14.019Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00ab
+time=2026-12-10T14:10:14.026Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0044
+time=2026-12-10T14:10:14.115Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0082
+time=2026-12-10T14:10:14.139Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00ac
+time=2026-12-10T14:10:14.349Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0083
+time=2026-12-10T14:10:14.379Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0045
+time=2026-12-10T14:10:14.612Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0084
+time=2026-12-10T14:10:14.763Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0046
+time=2026-12-10T14:10:15.584Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0085
+time=2026-12-10T14:10:15.672Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00ad
+time=2026-12-10T14:10:15.797Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0047
+time=2026-12-10T14:10:16.196Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00ae
+time=2026-12-10T14:10:16.205Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0086
+time=2026-12-10T14:10:16.343Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00af
+time=2026-12-10T14:10:16.401Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0087
+time=2026-12-10T14:10:16.403Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0048
+time=2026-12-10T14:10:16.625Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b0
+time=2026-12-10T14:10:16.672Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0088
+time=2026-12-10T14:10:16.761Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b1
+time=2026-12-10T14:10:16.810Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0049
+time=2026-12-10T14:10:16.870Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0089
+time=2026-12-10T14:10:17.196Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b2
+time=2026-12-10T14:10:17.261Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=004a
+time=2026-12-10T14:10:17.338Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=008a
+time=2026-12-10T14:10:17.934Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b3
+time=2026-12-10T14:10:18.055Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=004b
+time=2026-12-10T14:10:18.087Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=008b
+time=2026-12-10T14:10:18.580Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b4
+time=2026-12-10T14:10:18.661Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=008c
+time=2026-12-10T14:10:18.749Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b5
+time=2026-12-10T14:10:18.766Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=004c
+time=2026-12-10T14:10:18.865Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=008d
+time=2026-12-10T14:10:19.021Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b6
+time=2026-12-10T14:10:19.137Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b7
+time=2026-12-10T14:10:19.140Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=008e
+time=2026-12-10T14:10:19.173Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=004d
+time=2026-12-10T14:10:19.365Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b8
+time=2026-12-10T14:10:19.370Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=008f
+time=2026-12-10T14:10:19.507Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00b9
+time=2026-12-10T14:10:19.543Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0090
+time=2026-12-10T14:10:19.546Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=004e
+time=2026-12-10T14:10:19.728Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00ba
+time=2026-12-10T14:10:19.767Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0091
+time=2026-12-10T14:10:19.940Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00bb
+time=2026-12-10T14:10:20.045Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00bc
+time=2026-12-10T14:10:20.060Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0092
+time=2026-12-10T14:10:20.060Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=004f
+time=2026-12-10T14:10:20.189Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00bd
+time=2026-12-10T14:10:20.255Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0093
+time=2026-12-10T14:10:20.476Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00be
+time=2026-12-10T14:10:20.514Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0050
+time=2026-12-10T14:10:20.581Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0094
+time=2026-12-10T14:10:20.688Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00bf
+time=2026-12-10T14:10:20.761Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0095
+time=2026-12-10T14:10:20.864Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00c0
+time=2026-12-10T14:10:20.897Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0051
+time=2026-12-10T14:10:20.975Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0096
+time=2026-12-10T14:10:20.982Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00c1
+time=2026-12-10T14:10:21.131Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00c2
+time=2026-12-10T14:10:21.178Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0097
+time=2026-12-10T14:10:21.284Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0052
+time=2026-12-10T14:10:21.384Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0098
+time=2026-12-10T14:10:21.616Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=0099
+time=2026-12-10T14:10:21.691Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0053
+time=2026-12-10T14:10:21.694Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00c3
+time=2026-12-10T14:10:21.801Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigblobs sn=10001 batch=00c4
+time=2026-12-10T14:10:21.803Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=009a
+time=2026-12-10T14:10:21.833Z level=INFO msg="Table copied." table=bigcopy.bigblobs elapsed=35.93s data=2.5GB batches=196 rows=1250 rate="35 rows/s" sn=10001
+time=2026-12-10T14:10:21.833Z level=INFO msg="Create table key." path=Tables/bigcopy.bigblobs/Keys/bigblobs_pkey sn=20001
+time=2026-12-10T14:10:21.963Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=009b
+time=2026-12-10T14:10:22.047Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0054
+time=2026-12-10T14:10:22.122Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=009c
+time=2026-12-10T14:10:22.299Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=009d
+time=2026-12-10T14:10:22.398Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0055
+time=2026-12-10T14:10:22.456Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=009e
+time=2026-12-10T14:10:22.621Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=009f
+time=2026-12-10T14:10:22.747Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0056
+time=2026-12-10T14:10:22.764Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a0
+time=2026-12-10T14:10:22.930Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a1
+time=2026-12-10T14:10:23.099Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a2
+time=2026-12-10T14:10:23.147Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0057
+time=2026-12-10T14:10:23.254Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a3
+time=2026-12-10T14:10:23.408Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a4
+time=2026-12-10T14:10:23.510Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0058
+time=2026-12-10T14:10:23.583Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a5
+time=2026-12-10T14:10:23.769Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a6
+time=2026-12-10T14:10:23.872Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0059
+time=2026-12-10T14:10:23.928Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a7
+time=2026-12-10T14:10:24.108Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a8
+time=2026-12-10T14:10:24.229Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=005a
+time=2026-12-10T14:10:24.265Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00a9
+time=2026-12-10T14:10:24.451Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00aa
+time=2026-12-10T14:10:24.613Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00ab
+time=2026-12-10T14:10:24.614Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=005b
+time=2026-12-10T14:10:24.784Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00ac
+time=2026-12-10T14:10:24.923Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=005c
+time=2026-12-10T14:10:24.933Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00ad
+time=2026-12-10T14:10:25.096Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00ae
+time=2026-12-10T14:10:25.260Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00af
+time=2026-12-10T14:10:25.261Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=005d
+time=2026-12-10T14:10:25.426Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b0
+time=2026-12-10T14:10:25.565Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=005e
+time=2026-12-10T14:10:25.570Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b1
+time=2026-12-10T14:10:25.729Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b2
+time=2026-12-10T14:10:25.852Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=005f
+time=2026-12-10T14:10:25.877Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b3
+time=2026-12-10T14:10:26.045Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b4
+time=2026-12-10T14:10:26.198Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b5
+time=2026-12-10T14:10:26.220Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0060
+time=2026-12-10T14:10:26.393Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b6
+time=2026-12-10T14:10:26.547Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b7
+time=2026-12-10T14:10:26.555Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0061
+time=2026-12-10T14:10:26.719Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b8
+time=2026-12-10T14:10:26.870Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00b9
+time=2026-12-10T14:10:26.922Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0062
+time=2026-12-10T14:10:27.029Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00ba
+time=2026-12-10T14:10:27.190Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00bb
+time=2026-12-10T14:10:27.208Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0063
+time=2026-12-10T14:10:27.381Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00bc
+time=2026-12-10T14:10:27.527Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0064
+time=2026-12-10T14:10:27.531Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00bd
+time=2026-12-10T14:10:27.707Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00be
+time=2026-12-10T14:10:27.857Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0065
+time=2026-12-10T14:10:27.861Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00bf
+time=2026-12-10T14:10:28.029Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c0
+time=2026-12-10T14:10:28.189Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c1
+time=2026-12-10T14:10:28.223Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0066
+time=2026-12-10T14:10:28.349Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c2
+time=2026-12-10T14:10:28.502Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c3
+time=2026-12-10T14:10:28.532Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0067
+time=2026-12-10T14:10:28.682Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c4
+time=2026-12-10T14:10:28.830Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c5
+time=2026-12-10T14:10:28.872Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0068
+time=2026-12-10T14:10:28.989Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c6
+time=2026-12-10T14:10:29.137Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c7
+time=2026-12-10T14:10:29.179Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0069
+time=2026-12-10T14:10:29.324Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c8
+time=2026-12-10T14:10:29.468Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00c9
+time=2026-12-10T14:10:29.496Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=006a
+time=2026-12-10T14:10:29.637Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00ca
+time=2026-12-10T14:10:29.783Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00cb
+time=2026-12-10T14:10:29.816Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=006b
+time=2026-12-10T14:10:29.946Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00cc
+time=2026-12-10T14:10:30.100Z level=DEBUG msg="Copying batch of data." table=bigcopy.meanrows sn=10003 batch=00cd
+time=2026-12-10T14:10:30.131Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=006c
+time=2026-12-10T14:10:30.271Z level=INFO msg="Table copied." table=bigcopy.meanrows elapsed=44.61s data=1.6GB batches=205 rows=1000000 rate="22.4K rows/s" sn=10003
+time=2026-12-10T14:10:30.272Z level=INFO msg="Create table key." path=Tables/bigcopy.meanrows/Keys/meanrows_pkey sn=20003
+time=2026-12-10T14:10:30.460Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=006d
+time=2026-12-10T14:10:30.838Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=006e
+time=2026-12-10T14:10:31.121Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=006f
+time=2026-12-10T14:10:31.439Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0070
+time=2026-12-10T14:10:31.695Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0071
+time=2026-12-10T14:10:31.958Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0072
+time=2026-12-10T14:10:32.306Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0073
+time=2026-12-10T14:10:32.628Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0074
+time=2026-12-10T14:10:32.881Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0075
+time=2026-12-10T14:10:33.197Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0076
+time=2026-12-10T14:10:33.487Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0077
+time=2026-12-10T14:10:33.785Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0078
+time=2026-12-10T14:10:34.094Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0079
+time=2026-12-10T14:10:34.355Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=007a
+time=2026-12-10T14:10:34.642Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=007b
+time=2026-12-10T14:10:34.900Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=007c
+time=2026-12-10T14:10:35.157Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=007d
+time=2026-12-10T14:10:35.428Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=007e
+time=2026-12-10T14:10:35.711Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=007f
+time=2026-12-10T14:10:35.974Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0080
+time=2026-12-10T14:10:36.247Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0081
+time=2026-12-10T14:10:36.503Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0082
+time=2026-12-10T14:10:36.776Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0083
+time=2026-12-10T14:10:37.083Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0084
+time=2026-12-10T14:10:37.395Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0085
+time=2026-12-10T14:10:37.670Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0086
+time=2026-12-10T14:10:38.006Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0087
+time=2026-12-10T14:10:38.271Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0088
+time=2026-12-10T14:10:38.613Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0089
+time=2026-12-10T14:10:38.919Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=008a
+time=2026-12-10T14:10:39.190Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=008b
+time=2026-12-10T14:10:39.478Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=008c
+time=2026-12-10T14:10:39.730Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=008d
+time=2026-12-10T14:10:40.016Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=008e
+time=2026-12-10T14:10:40.279Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=008f
+time=2026-12-10T14:10:40.565Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0090
+time=2026-12-10T14:10:40.826Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0091
+time=2026-12-10T14:10:41.150Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0092
+time=2026-12-10T14:10:41.420Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0093
+time=2026-12-10T14:10:41.688Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0094
+time=2026-12-10T14:10:41.944Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0095
+time=2026-12-10T14:10:42.215Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0096
+time=2026-12-10T14:10:42.533Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0097
+time=2026-12-10T14:10:42.808Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0098
+time=2026-12-10T14:10:43.139Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=0099
+time=2026-12-10T14:10:43.404Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=009a
+time=2026-12-10T14:10:43.713Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=009b
+time=2026-12-10T14:10:43.977Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=009c
+time=2026-12-10T14:10:44.273Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=009d
+time=2026-12-10T14:10:44.579Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=009e
+time=2026-12-10T14:10:44.849Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=009f
+time=2026-12-10T14:10:45.165Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a0
+time=2026-12-10T14:10:45.425Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a1
+time=2026-12-10T14:10:45.730Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a2
+time=2026-12-10T14:10:45.986Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a3
+time=2026-12-10T14:10:46.278Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a4
+time=2026-12-10T14:10:46.565Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a5
+time=2026-12-10T14:10:46.904Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a6
+time=2026-12-10T14:10:47.200Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a7
+time=2026-12-10T14:10:47.518Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a8
+time=2026-12-10T14:10:47.825Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00a9
+time=2026-12-10T14:10:48.113Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00aa
+time=2026-12-10T14:10:48.408Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00ab
+time=2026-12-10T14:10:48.724Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00ac
+time=2026-12-10T14:10:49.064Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00ad
+time=2026-12-10T14:10:49.360Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00ae
+time=2026-12-10T14:10:49.662Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00af
+time=2026-12-10T14:10:50.003Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b0
+time=2026-12-10T14:10:50.324Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b1
+time=2026-12-10T14:10:50.622Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b2
+time=2026-12-10T14:10:50.909Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b3
+time=2026-12-10T14:10:51.204Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b4
+time=2026-12-10T14:10:51.567Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b5
+time=2026-12-10T14:10:51.852Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b6
+time=2026-12-10T14:10:52.120Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b7
+time=2026-12-10T14:10:52.400Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b8
+time=2026-12-10T14:10:52.681Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00b9
+time=2026-12-10T14:10:52.946Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00ba
+time=2026-12-10T14:10:53.252Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00bb
+time=2026-12-10T14:10:53.554Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00bc
+time=2026-12-10T14:10:53.866Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00bd
+time=2026-12-10T14:10:54.168Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00be
+time=2026-12-10T14:10:54.457Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00bf
+time=2026-12-10T14:10:54.750Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00c0
+time=2026-12-10T14:10:55.076Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00c1
+time=2026-12-10T14:10:55.335Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00c2
+time=2026-12-10T14:10:55.635Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00c3
+time=2026-12-10T14:10:55.974Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00c4
+time=2026-12-10T14:10:56.240Z level=DEBUG msg="Copying batch of data." table=bigcopy.bigclobs sn=10002 batch=00c5
+time=2026-12-10T14:10:56.263Z level=INFO msg="Table copied." table=bigcopy.bigclobs elapsed=1m10.6s data=1.6GB batches=197 rows=2000 rate="28 rows/s" sn=10002
+time=2026-12-10T14:10:56.263Z level=INFO msg="Create table key." path=Tables/bigcopy.bigclobs/Keys/bigclobs_pkey sn=20002
+time=2026-12-10T14:10:56.267Z level=INFO msg="Dump completed." elapsed=1m10.64s tasks=31 jobs=4 mem=127.2MB tables=4 copied=6.2GB throughput=89.3MB/s sections=pre,data,post annotations=0
+time=2026-12-10T14:10:56.277Z level=DEBUG msg="Databases connections closed." source=6 target=4

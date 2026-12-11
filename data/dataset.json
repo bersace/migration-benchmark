@@ -1,0 +1,13 @@
+{
+  "seed" : 42,
+  "generator_sha256" : "9d393bc80989f4adae2cb61cb9075429db1f489301f016b0d0672bf7cc08eb5b",
+  "oracle_version" : "23.26.4.0.0",
+  "rows" :
+  {
+    "BIGBLOBS" : 1250,
+    "MEANROWS" : 1000000,
+    "SMALLROWS" : 5000000,
+    "BIGCLOBS" : 2000
+  }
+}
+

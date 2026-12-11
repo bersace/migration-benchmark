@@ -1,0 +1,235 @@
+{
+  "machine": {
+    "cpu": {
+      "model": "AMD Ryzen 7 PRO 4750U with Radeon Graphics",
+      "architecture": "x86_64",
+      "sockets": 1,
+      "cores": 8,
+      "threads": 16,
+      "max_mhz": 1700.0000
+    },
+    "memory_bytes": 32838815744,
+    "disk": {
+      "model": "CT1000E100SSD8",
+      "encrypted": false,
+      "filesystem": "ext4",
+      "ssd": true
+    },
+    "kernel": {
+      "release": "6.12.117+deb13-amd64",
+      "version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12)",
+      "os": "Debian GNU/Linux 13 (trixie)"
+    }
+  },
+  "source": {
+    "software": "Oracle AI Database 26ai Free",
+    "version": "23.26.4.0.0",
+    "size_bytes": 10196877312
+  },
+  "target": {
+    "software": "PostgreSQL",
+    "version": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  "dataset": {
+    "seed": 42,
+    "generator_sha256": "9d393bc80989f4adae2cb61cb9075429db1f489301f016b0d0672bf7cc08eb5b",
+    "oracle_version": "23.26.4.0.0",
+    "rows": {
+      "BIGBLOBS": 1250,
+      "MEANROWS": 1000000,
+      "SMALLROWS": 5000000,
+      "BIGCLOBS": 2000
+    }
+  },
+  "tools": {
+    "credativ": {
+      "image": {
+        "org.opencontainers.image.description": "credativ-pg-migrator for migbench",
+        "org.opencontainers.image.title": "migbench credativ",
+        "org.opencontainers.image.version": "0.16.0"
+      },
+      "runs": [
+        {
+          "n": 1,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 4.11,
+            "mem": 57300,
+            "cpu": "16%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 680.91,
+            "mem": 1634660,
+            "cpu": "80%"
+          },
+          "faithful": false
+        },
+        {
+          "n": 2,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 4.18,
+            "mem": 57720,
+            "cpu": "17%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 669.26,
+            "mem": 1607832,
+            "cpu": "81%"
+          },
+          "faithful": false
+        },
+        {
+          "n": 3,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 4.16,
+            "mem": 57344,
+            "cpu": "17%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 669.35,
+            "mem": 1607712,
+            "cpu": "80%"
+          },
+          "faithful": false
+        }
+      ]
+    },
+    "ora2pg": {
+      "image": {
+        "org.opencontainers.image.description": "ora2pg for migbench",
+        "org.opencontainers.image.title": "migbench ora2pg",
+        "org.opencontainers.image.version": "25.0"
+      },
+      "runs": [
+        {
+          "n": 1,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 7.45,
+            "mem": 78652,
+            "cpu": "3%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 299.96,
+            "mem": 2462844,
+            "cpu": "230%"
+          },
+          "faithful": false
+        },
+        {
+          "n": 2,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 5.73,
+            "mem": 78700,
+            "cpu": "4%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 292.06,
+            "mem": 2373180,
+            "cpu": "238%"
+          },
+          "faithful": false
+        },
+        {
+          "n": 3,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 5.80,
+            "mem": 80464,
+            "cpu": "4%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 294.08,
+            "mem": 2297248,
+            "cpu": "237%"
+          },
+          "faithful": false
+        }
+      ]
+    },
+    "pg_migrate": {
+      "image": {
+        "org.opencontainers.image.description": "PostgreSQL Migrator for migbench",
+        "org.opencontainers.image.title": "migbench pg_migrate",
+        "org.opencontainers.image.version": "1.5.0-alpha.2"
+      },
+      "runs": [
+        {
+          "n": 1,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 3.69,
+            "mem": 39460,
+            "cpu": "5%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 65.27,
+            "mem": 131100,
+            "cpu": "132%"
+          },
+          "faithful": true
+        },
+        {
+          "n": 2,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 4.16,
+            "mem": 40836,
+            "cpu": "5%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 65.94,
+            "mem": 133308,
+            "cpu": "131%"
+          },
+          "faithful": true
+        },
+        {
+          "n": 3,
+          "exit": 0,
+          "setup": null,
+          "audit": {
+            "exit": 0,
+            "time": 4.00,
+            "mem": 39136,
+            "cpu": "5%"
+          },
+          "migrate": {
+            "exit": 0,
+            "time": 67.04,
+            "mem": 133192,
+            "cpu": "126%"
+          },
+          "faithful": true
+        }
+      ]
+    }
+  }
+}
