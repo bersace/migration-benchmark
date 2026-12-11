@@ -55,14 +55,14 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 4.11,
-            "mem": 57300,
-            "cpu": "16%"
+            "time": 34.01,
+            "mem": 57244,
+            "cpu": "2%"
           },
           "migrate": {
             "exit": 0,
-            "time": 680.91,
-            "mem": 1634660,
+            "time": 674.64,
+            "mem": 1610228,
             "cpu": "80%"
           },
           "faithful": false
@@ -73,15 +73,15 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 4.18,
-            "mem": 57720,
-            "cpu": "17%"
+            "time": 6.87,
+            "mem": 57472,
+            "cpu": "10%"
           },
           "migrate": {
             "exit": 0,
-            "time": 669.26,
-            "mem": 1607832,
-            "cpu": "81%"
+            "time": 678.22,
+            "mem": 1617188,
+            "cpu": "79%"
           },
           "faithful": false
         },
@@ -91,14 +91,14 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 4.16,
-            "mem": 57344,
-            "cpu": "17%"
+            "time": 6.47,
+            "mem": 57588,
+            "cpu": "12%"
           },
           "migrate": {
             "exit": 0,
-            "time": 669.35,
-            "mem": 1607712,
+            "time": 681.32,
+            "mem": 1613984,
             "cpu": "80%"
           },
           "faithful": false
@@ -118,15 +118,15 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 7.45,
-            "mem": 78652,
-            "cpu": "3%"
+            "time": 30.04,
+            "mem": 80532,
+            "cpu": "1%"
           },
           "migrate": {
             "exit": 0,
-            "time": 299.96,
-            "mem": 2462844,
-            "cpu": "230%"
+            "time": 386.53,
+            "mem": 2458868,
+            "cpu": "207%"
           },
           "faithful": false
         },
@@ -136,15 +136,15 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 5.73,
-            "mem": 78700,
-            "cpu": "4%"
+            "time": 9.76,
+            "mem": 81196,
+            "cpu": "2%"
           },
           "migrate": {
             "exit": 0,
-            "time": 292.06,
-            "mem": 2373180,
-            "cpu": "238%"
+            "time": 329.08,
+            "mem": 2295732,
+            "cpu": "234%"
           },
           "faithful": false
         },
@@ -154,15 +154,15 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 5.80,
-            "mem": 80464,
-            "cpu": "4%"
+            "time": 9.07,
+            "mem": 81220,
+            "cpu": "3%"
           },
           "migrate": {
             "exit": 0,
-            "time": 294.08,
-            "mem": 2297248,
-            "cpu": "237%"
+            "time": 324.29,
+            "mem": 2302472,
+            "cpu": "233%"
           },
           "faithful": false
         }
@@ -171,8 +171,9 @@
     "pg_migrate": {
       "image": {
         "org.opencontainers.image.description": "PostgreSQL Migrator for migbench",
+        "org.opencontainers.image.source": "https://postgresql-migrator.readthedocs.io",
         "org.opencontainers.image.title": "migbench pg_migrate",
-        "org.opencontainers.image.version": "1.5.0-alpha.2"
+        "org.opencontainers.image.version": "1.5.0"
       },
       "runs": [
         {
@@ -181,15 +182,15 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 3.69,
-            "mem": 39460,
-            "cpu": "5%"
+            "time": 2.61,
+            "mem": 38860,
+            "cpu": "8%"
           },
           "migrate": {
             "exit": 0,
-            "time": 65.27,
-            "mem": 131100,
-            "cpu": "132%"
+            "time": 72.01,
+            "mem": 126708,
+            "cpu": "124%"
           },
           "faithful": true
         },
@@ -199,15 +200,15 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 4.16,
-            "mem": 40836,
-            "cpu": "5%"
+            "time": 2.47,
+            "mem": 36860,
+            "cpu": "8%"
           },
           "migrate": {
             "exit": 0,
-            "time": 65.94,
-            "mem": 133308,
-            "cpu": "131%"
+            "time": 73.44,
+            "mem": 127804,
+            "cpu": "125%"
           },
           "faithful": true
         },
@@ -217,15 +218,15 @@
           "setup": null,
           "audit": {
             "exit": 0,
-            "time": 4.00,
-            "mem": 39136,
-            "cpu": "5%"
+            "time": 2.68,
+            "mem": 39764,
+            "cpu": "8%"
           },
           "migrate": {
             "exit": 0,
-            "time": 67.04,
-            "mem": 133192,
-            "cpu": "126%"
+            "time": 72.23,
+            "mem": 135120,
+            "cpu": "125%"
           },
           "faithful": true
         }

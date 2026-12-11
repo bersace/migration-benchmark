@@ -1,10 +1,10 @@
-19:09:27 Recreating target database migbench.
-19:09:29 Flushing Oracle buffer cache.
-19:09:29 Running setup.sh.
-19:09:30 Saving image labels in tool.json.
-19:09:30 Running audit.sh.
-  audit: {"exit": 0, "time": 5.73, "mem": 78700, "cpu": "4%"}
-19:09:36 Running migrate.sh.
-  migrate: {"exit": 0, "time": 292.06, "mem": 2373180, "cpu": "238%"}
-19:14:29 Computing fingerprint of migbench.bigcopy.
-19:15:06 Fingerprints differ on 0 controls of 228, see results/runs/ora2pg/2/fingerprint.diff.
+10:03:52 Recreating target database migbench.
+10:03:53 Flushing Oracle buffer cache.
+10:03:54 Running setup.sh.
+10:03:54 Saving image labels in tool.json.
+10:03:54 Running audit.sh.
+  audit: {"exit": 0, "time": 9.76, "mem": 81196, "cpu": "2%"}
+10:04:04 Running migrate.sh.
+  migrate: {"exit": 0, "time": 329.08, "mem": 2295732, "cpu": "234%"}
+10:09:34 Computing fingerprint of migbench.bigcopy.
+10:10:15 Fingerprints differ on 0 controls of 228, see results/runs/ora2pg/2/fingerprint.diff.
