@@ -264,6 +264,22 @@ const bestFirst = (summaries) =>
 const textWidth = (t) => [...t].reduce((w, c) =>
   w + (/[0-9]/.test(c) ? 10 : /[A-Z%]/.test(c) ? 11.5 : /[ .,]/.test(c) ? 5 : 9), 0);
 
+// Dialog with one chart alone, the tool legend under the title: made to be
+// screenshotted.
+function openChart(metric, title, summaries) {
+  const legend = el("ul", { class: "legend" }, ...summaries.map((s) =>
+    el("li", {}, el("span", { class: "swatch", style: toolStyle(s.name) }), s.name)));
+  const close = el("button", { class: "close", "aria-label": "Close" }, "×");
+  const dialog = el("dialog", { class: "chart-dialog" }, close, title, legend, renderChart(summaries, metric));
+  const done = () => { dialog.close(); dialog.remove(); };
+  close.addEventListener("click", done);
+  // A click on the backdrop targets the dialog itself.
+  dialog.addEventListener("click", (e) => e.target === dialog && done());
+  dialog.addEventListener("cancel", () => setTimeout(() => dialog.remove()));
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 function renderChart(summaries, metric) {
   const width = 560, left = 8, right = 8, pad = 8, rowH = 46, barH = 22, badgeW = 170;
   const height = pad * 2 + rowH * summaries.length;
@@ -428,9 +444,15 @@ function refresh() {
       .map(([name, tool]) => summarize(name, tool, phase, m)), m)]));
   // Charts: duration and throughput first, then memory and CPU.
   const CHART_ORDER = ["time", "rate", "mem", "cpu"];
-  $("charts").replaceChildren(...CHART_ORDER.filter((m) => metrics.includes(m)).map((m) =>
-    el("figure", {}, el("figcaption", {}, icon(m, "icon-sm metric-icon"), metricTitle(m), el("small", {}, better(m))),
-      renderChart(bestFirst(byMetric[m]), m))));
+  const caption = (m) => el("figcaption", {}, icon(m, "icon-sm metric-icon"), metricTitle(m), el("small", {}, better(m)));
+  $("charts").replaceChildren(...CHART_ORDER.filter((m) => metrics.includes(m)).map((m) => {
+    const figure = el("figure", { tabindex: 0, title: "Click to isolate this chart" },
+      caption(m), renderChart(bestFirst(byMetric[m]), m));
+    const open = () => openChart(m, caption(m), bestFirst(byMetric[m]));
+    figure.addEventListener("click", open);
+    figure.addEventListener("keydown", (e) => e.key === "Enter" && open());
+    return figure;
+  }));
   renderTable(byMetric, metrics);
   $("diverge-note").hidden = !byMetric.time.some((s) => s.unfaithful);
 }

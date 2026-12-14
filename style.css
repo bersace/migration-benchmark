@@ -80,3 +80,9 @@ main { padding-bottom: 6rem; }
 .tools .tool-logo { width: 1.75rem; height: 1.75rem; vertical-align: middle; background: #fff; border: 1px solid var(--line); border-radius: .3rem; }
 .tools td:first-child, .tools td:nth-child(2) { width: 1%; }
 .tools .swatch { margin: 0; }
+figure[tabindex] { cursor: zoom-in; }
+.chart-dialog { width: min(42rem, 95vw); border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); color: var(--fg); padding: 1rem 1.5rem 1.5rem; }
+.chart-dialog::backdrop { background: rgb(0 0 0 / .5); }
+.chart-dialog .close { position: absolute; top: .25rem; right: .5rem; font-size: 1.5rem; line-height: 1; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.chart-dialog figcaption { margin-top: .5rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: .5rem 0 1rem; padding: 0; }
